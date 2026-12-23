@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data: http://127.0.0.1:5870; media-src 'self' blob: http://127.0.0.1:5870; connect-src 'self' http://127.0.0.1:5870 https://api.github.com/repos/nathamgil/zync-crm https://api.github.com/repos/nathamgil/zync-crm/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,"><title>Sala de Corte</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<main id="porta"><section><h1>Sala de Corte</h1><p id="porta-msg">Abrindo…</p><div id="porta-acoes"></div></section></main>
+<div id="ed" hidden>
+<header><h1>Sala de Corte</h1><select id="pj" aria-label="Projeto"></select><button id="menu">Projeto</button><span id="st" role="status"></span><button id="uz" title="Ctrl+Z">Desfazer</button><button id="rz" title="Ctrl+Shift+Z">Refazer</button><button class="p" id="exp">Gerar vídeo</button></header>
+<div id="palco"><div id="tela"><canvas id="cv"></canvas><div id="cx" hidden><i></i><i></i><i></i><i></i></div></div></div>
+<section id="lado" aria-label="O que colocar no vídeo"><div role="tablist" id="abas"></div><div id="aba" class="painel"></div></section>
+<section id="prop" aria-label="Ajustes"><div role="tablist" id="abasD"></div><div id="abaD" class="painel"></div></section>
+<footer><div class="bar"><button id="pl" class="p">Tocar</button><span id="rel"></span><button id="dv" title="Tecla S">Dividir aqui</button><button id="ap" title="Tecla Delete">Apagar</button><button id="dp">Duplicar</button><span class="zo"><button id="zm" aria-label="Afastar a linha do tempo">−</button><button id="zM" aria-label="Aproximar a linha do tempo">+</button><button id="zt">Ver tudo</button></span></div><div id="tl" tabindex="-1"></div></footer>
+</div>
+<div id="tp" hidden><hr><div id="tpt"></div><div id="tpb"><button id="tpp">Rolar</button><button id="tpm">Mais devagar</button><button id="tpM">Mais rápido</button><button id="tpl">Letra menor</button><button id="tpL">Letra maior</button><button id="tpe">Espelhar</button><button id="tpx">Fechar</button></div></div>
+<dialog id="dlg"></dialog><input type="file" id="arq" hidden multiple>
+<script type="module" src="js/app.js"></script></body></html>
