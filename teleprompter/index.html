@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <title>Teleprompter dos vídeos</title>
-<meta name="claude:search" content="Teleprompter em português com dois roteiros curtos, Quatro notas de cinquenta e A mesma água. A pessoa escolhe o vídeo, ajusta letra e velocidade e o texto rola sozinho. Letras grandes, alto contraste, falas em amarelo para olhar para a lente.">
+<meta name="claude:search" content="Teleprompter em português com cinco roteiros de vídeo sobre dinheiro. A pessoa escolhe o vídeo, ajusta letra e velocidade e o texto rola sozinho. Letras grandes, alto contraste, falas em amarelo para olhar para a lente.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--olha:light-dark(#ffe14d,#ffe14d);--bar:light-dark(#ececec,#1c1c1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -11,9 +11,11 @@
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:700 16px/1.4 Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
 nav,footer{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px;background:var(--bar);justify-content:center}
+select{font:inherit;font-size:18px;width:100%;max-width:560px;min-height:48px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+#txt .nota{font-size:.5em;border:3px dashed var(--ink);border-radius:8px;padding:.5em}
 button{font:inherit;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true],#play{background:var(--ink);color:var(--bg)}
-button:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}
+button:focus-visible,select:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}
 #play{min-width:130px}
 main{flex:1;overflow-y:auto;position:relative;padding:0 16px}
 #txt{max-width:900px;margin:auto;padding:8vh 0 85vh;font-size:var(--fs,44px);line-height:1.3}
@@ -22,46 +24,95 @@ main{flex:1;overflow-y:auto;position:relative;padding:0 16px}
 #conta{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);font-size:40vmin}
 #conta[hidden]{display:none}
 </style></head><body>
-<nav aria-label="Vídeos"><button id="v0">1. Quatro notas</button><button id="v1">2. A mesma água</button></nav>
+<nav aria-label="Vídeos"><select id="vid" aria-label="Escolher vídeo"></select></nav>
 <main id="tela" tabindex="0" aria-label="Roteiro"><div id="txt"></div></main>
 <footer><button id="play">Começar</button><button id="ini">Do início</button><button id="lm" aria-label="Diminuir letra">A−</button><button id="lM" aria-label="Aumentar letra">A+</button><button id="dv">Mais lento</button><button id="rp">Mais rápido</button></footer>
 <div id="conta" aria-live="assertive" hidden></div>
 <script>
 {
 // "*" no começo = olhar para a lente
-const R=[[
-"*Quatro pessoas. Cinquenta reais no bolso de cada uma. Aí chove. Adivinha quem dorme tranquilo.",
-"A primeira bebeu os cinquenta na praia. Foi ótimo. Amanhã ela começa do zero.",
-"A segunda enterrou a nota na areia. Quando foi buscar, a água tinha subido de dois reais pra dois e cinquenta. A nota é a mesma. Só que agora compra cinco garrafas a menos.",
-"A terceira botou pra render. Cresce. Bem devagar, mas cresce.",
-"A quarta comprou um isopor de cem reais. Cinquenta dela, cinquenta no fiado. Alugou pra um vendedor, e o aluguel foi pagando o fiado.",
-"*Genial, né? Aí choveu.",
-"Ninguém aluga isopor na chuva. E o fiado cobra igual. Nessa noite, quem dormiu tranquila foi a terceira.",
-"Agora troca o isopor por um imóvel, e o fiado por um financiamento. Tem gente que cresce mais rápido assim. E tem gente que quebra assim.",
-"*Antes de escolher o teu caminho, responde uma coisa: se chover amanhã, tu aguenta?",
-"*Comenta aí: tu é a um, a dois, a três ou a quatro?"
-],[
-"*Essa água custa dois reais. E tem gente que paga cinco nela, feliz da vida.",
-"Dois no mercado. Cinco na areia da praia. A água é a mesma.",
-"São três reais a mais pra não sair do sol e andar até o mercado.",
-"*Agora aumenta essa garrafa até ela virar uma casa.",
-"Tem gente que compra imóvel em leilão, às vezes abaixo do preço. Arruma. E vende pra quem quer a casa pronta.",
-"Mesma lógica: comprar onde tá barato, vender onde vale mais.",
-"*Só que a água esquenta.",
-"E a casa tem imposto, tem obra, e às vezes tem gente morando dentro. Cada mês parado é gelo derretendo.",
-"O nome bonito disso é arbitragem. O vendedor da praia faz todo dia, sem precisar do nome.",
-"*E tu, o que é que tu compra pagando só pelo lugar? Comenta aí."
-]];
+const R=[
+[
+"*Tem quatro jeitos de usar o teu dinheiro. Vou te mostrar com cinquenta reais.",
+"Primeiro: gastar tudo. A pessoa gastou os cinquenta na praia. Foi ótimo, mas acabou.",
+"Segundo: só guardar. Ela deixou a nota na gaveta. Um ano depois, as coisas ficaram mais caras, e os mesmos cinquenta compram menos. Isso é inflação.",
+"Terceiro: investir e esperar. O dinheiro rende, devagar. Funciona pra muita gente, só que costuma levar anos.",
+"*E tem a quarta via: comprar uma coisa que ajuda a se pagar.",
+"A pessoa comprou um isopor de cem reais. Deu cinquenta e ficou devendo cinquenta. Aí alugou o isopor pra um vendedor, e o aluguel foi pagando a dívida.",
+"No fim, ela tem um isopor de cem, e só tirou cinquenta do bolso.",
+"Com imóvel, a ideia é parecida: tu entra com uma parte, financia o resto, e o aluguel ajuda a pagar.",
+"O cuidado é esse: se ficar sem inquilino, a parcela vem do mesmo jeito. Por isso tem que ter uma reserva.",
+"*Resumindo: a quarta via é usar crédito pra comprar o que ajuda a se pagar, com dinheiro guardado pro mês ruim.",
+"*E tu, tá em qual das quatro? Comenta aí."
+],
+[
+"*Essa água custa dois reais no mercado. Na praia, vendem por cinco. E é a mesma água.",
+"O vendedor compra onde é barato e vende onde vale mais. O nome disso é arbitragem.",
+"*E dá pra fazer a mesma coisa com casa.",
+"Em leilão, às vezes um imóvel sai abaixo do preço normal. A pessoa compra, arruma e vende.",
+"Só que a diferença não é toda lucro. O vendedor da praia também paga o gelo e o transporte. Na casa, tem imposto, tem obra, e às vezes tem alguém morando dentro, e demora pra sair.",
+"Um exemplo: comprou por duzentos mil e vendeu por trezentos. Gastou sessenta com imposto, obra e demora. O lucro foi de quarenta mil, e não de cem.",
+"*Resumindo: dá pra ganhar dinheiro assim, sim. Só faz a conta de tudo antes de comprar.",
+"*Quer que eu explique como funciona um leilão? Comenta leilão."
+],
+[
+"*Dá pra usar o valor do teu imóvel sem vender ele. Vou te explicar com uma bicicleta.",
+"Um cara tem uma bicicleta paga e quer comprar um carrinho de tapioca pra trabalhar. Só que ele tá sem dinheiro.",
+"Ele pode vender a bicicleta. Pode pegar um empréstimo sem garantia, que costuma ser mais caro. Ou pode juntar aos poucos e esperar.",
+"*Mas tem uma quarta via: deixar a bicicleta como garantia.",
+"Ele pega o dinheiro emprestado e continua andando nela. Compra o carrinho, e a tapioca ajuda a pagar a parcela. Quando quita, fica com os dois: a bicicleta e o carrinho.",
+"Com imóvel quitado, funciona parecido. Ele entra como garantia, tu recebe o crédito, e continua morando nele ou alugando. Onde eu trabalho, isso se chama retropatrimônio.",
+"Agora, é dívida de verdade. Se não pagar, pode perder o imóvel. Por isso faz mais sentido pra comprar algo que gere renda, e não pra pagar viagem.",
+"*Resumindo: teu imóvel quitado pode virar crédito pra construir mais patrimônio. Mas só entra se tu consegue pagar a parcela mesmo quando a renda atrasar.",
+"*Tu sabia que dava pra fazer isso? Comenta aí."
+],
+[
+"*Qual a diferença entre economia real e mercado financeiro? Vou te explicar com um pão.",
+"Economia real é o pão, o forno, o padeiro que acorda de madrugada. Imóvel, energia, agro: coisa que existe e que alguém usa.",
+"Agora imagina que o dono divide a padaria em cem papéis e vende. Quem compra um papel é dono de um pedacinho. Isso já é mercado financeiro.",
+"A minha crítica é essa: o preço do papel pode subir e descer o dia inteiro sem sair um pão a mais do forno. E tem gente que só olha o preço, e esquece o que tem por trás.",
+"*Mas o mercado financeiro é necessário, sim.",
+"É com ele que muita empresa consegue dinheiro pra comprar o forno. E, se tu precisar do dinheiro rápido, vender um papel costuma ser mais fácil do que vender uma padaria.",
+"A economia real também tem o lado difícil: dá trabalho, quebra, e demora pra vender.",
+"Eu penso assim: o financeiro ajuda a guardar o dinheiro que tu pode precisar logo. E a economia real ajuda a construir patrimônio com o tempo.",
+"*Resumindo: não precisa odiar o mercado financeiro. Só não fica olhando o preço do papel e esquece da padaria. Os dois têm lugar.",
+"*E tu, prefere o papel ou a padaria? Comenta aí."
+],
+[
+"*Um estudante de engenharia colocou cem reais na bolsa. Em três dias, virou uns quinhentos. Depois, zero.",
+"#Recorte dele contando isso",
+"O nome dele é Adrian. Ele foi mexer com ação porque queria explicar pra namorada como comprava.",
+"E perdeu mais de uma vez. Teve mês que ganhou cinco mil e quinhentos. No dia seguinte, perdeu cinco mil, quatrocentos e dez.",
+"*Sobraram noventa reais. Muita gente parava aí.",
+"Ele tentou o caminho mais seguro: estágio na Ambev. Até perceber que tinha passado uma semana inteira sem sorrir. E saiu.",
+"#Recorte dele falando dessa semana",
+"Virou estagiário num escritório de investimentos. A meta era de cento e cinquenta ligações por dia.",
+"Depois virou assessor, ganhando zero. Fotografava letreiro na rua pra achar empresa pra ligar.",
+"*Essa parte me pega. Porque hoje eu trabalho na empresa que ele fundou. E sabe o que eu faço lá? Eu ligo.",
+"De ligação em ligação, ele começou a atender gente muito rica. E foi ali que ele enxergou quatro caminhos pro dinheiro.",
+"#Recorte de uma apresentação dele",
+"Primeiro: gastar tudo. Segundo: só guardar, e ver a inflação comer. Terceiro: investir e esperar, que funciona pra muita gente, mas demora.",
+"*E a quarta via: comprar coisas reais, tipo imóvel e energia, usando crédito pra andar mais rápido.",
+"Tem risco: se o imóvel não vende, a parcela chega do mesmo jeito. E ele conhece bem o peso de uma parcela.",
+"Ele entrou de sócio no escritório, numa sociedade de quinhentos mil reais, sem ter nem a entrada. Conta que setenta, oitenta por cento do que ganhava ia pra pagar isso.",
+"#Recorte dele contando da sociedade",
+"Em 2022, nasceu a empresa dele. O nome? Quartavia. Quarta via.",
+"No ranking da Exame, ela aparece com mais de quarenta milhões de reais de receita em 2025.",
+"*O que eu tiro dessa história: ele perdeu dinheiro, continuou, e foi aprender com quem já tinha patrimônio.",
+"*Eu comecei agora, e comecei ligando. Se o meu número aparecer aí, atende."
+]
+];
+const N=['1. As quatro vias (R$ 50)','2. A mesma água','3. A bicicleta (imóvel quitado)','4. O pão e o papel','5. A história do Adrian'];
 const $=i=>document.getElementById(i),tela=$('tela');
 let s={v:0,fs:innerWidth<600?38:56,vel:1};
 try{Object.assign(s,JSON.parse(localStorage.tp||'{}'))}catch(e){}
 let on=false,pos=0,last=0,timer=0,lock=null;
 const save=()=>{try{localStorage.tp=JSON.stringify(s)}catch(e){}};
-const words=()=>R[s.v].join(' ').split(/\s+/).length;
+const words=()=>R[s.v].filter(t=>t[0]!=='#').join(' ').split(/\s+/).length;
 function draw(){
-  $('txt').replaceChildren(...R[s.v].map(t=>{const p=document.createElement('p');if(t[0]==='*'){p.className='olha';t=t.slice(1)}p.textContent=t;return p}));
+  $('txt').replaceChildren(...R[s.v].map(t=>{const p=document.createElement('p');if(t[0]==='*'){p.className='olha';t=t.slice(1)}if(t[0]==='#'){p.className='nota';t='Não ler. '+t.slice(1)+'.'}p.textContent=t;return p}));
   $('txt').style.setProperty('--fs',s.fs+'px');
-  [0,1].forEach(i=>$('v'+i).setAttribute('aria-pressed',i===s.v));save();
+  $('vid').value=s.v;save();
 }
 function stop(){on=false;clearInterval(timer);timer=0;$('conta').hidden=true;$('play').textContent='Continuar';lock?.release?.().catch(()=>{});lock=null}
 function step(t){
@@ -85,10 +136,12 @@ const inicio=()=>{stop();pos=0;tela.scrollTop=0;$('play').textContent='Começar'
 const letra=d=>{s.fs=Math.max(24,Math.min(110,s.fs+d));draw();pos=tela.scrollTop};
 const vel=d=>{s.vel=Math.max(.4,Math.min(2,+(s.vel+d).toFixed(1)));save()};
 $('play').onclick=go;$('ini').onclick=inicio;tela.onclick=go;$('conta').onclick=stop;
-[0,1].forEach(i=>$('v'+i).onclick=()=>{s.v=i;draw();inicio()});
+$('vid').onchange=e=>{s.v=+e.target.value;draw();inicio();e.target.blur()};
 $('lm').onclick=()=>letra(-4);$('lM').onclick=()=>letra(4);$('dv').onclick=()=>vel(-.1);$('rp').onclick=()=>vel(.1);
-addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&/^( |Enter)$/.test(e.key))return;
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='BUTTON'&&/^( |Enter)$/.test(e.key))return;
   const k={' ':go,ArrowUp:()=>vel(.1),ArrowDown:()=>vel(-.1),Home:inicio}[e.key];if(k){e.preventDefault();k()}});
+if(!R[s.v])s.v=0;
+$('vid').append(...N.map((t,i)=>new Option(t,i)));
 draw();
 }
 </script></body></html>
