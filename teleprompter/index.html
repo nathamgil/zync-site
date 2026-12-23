@@ -12,6 +12,8 @@ html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:700 16px/1.4 Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
 nav,footer{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px;background:var(--bar);justify-content:center}
 select{font:inherit;font-size:18px;width:100%;max-width:560px;min-height:48px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+#leg{margin:0;padding:6px 16px;text-align:center;font-size:15px;background:var(--bg);border-bottom:2px solid var(--ink)}
+#leg b{background:var(--olha);color:#000;padding:0 .3em;border-radius:4px}
 #txt .nota{font-size:.5em;border:3px dashed var(--ink);border-radius:8px;padding:.5em}
 button{font:inherit;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true],#play{background:var(--ink);color:var(--bg)}
@@ -25,6 +27,7 @@ main{flex:1;overflow-y:auto;position:relative;padding:0 16px}
 #conta[hidden]{display:none}
 </style></head><body>
 <nav aria-label="Vídeos"><select id="vid" aria-label="Escolher vídeo"></select></nav>
+<p id="leg"><b>Amarelo:</b> olhe para a lente. <span>Resto: pode ler. Tracejado: não falar.</span></p>
 <main id="tela" tabindex="0" aria-label="Roteiro"><div id="txt"></div></main>
 <footer><button id="play">Começar</button><button id="ini">Do início</button><button id="lm" aria-label="Diminuir letra">A−</button><button id="lM" aria-label="Aumentar letra">A+</button><button id="dv">Mais lento</button><button id="rp">Mais rápido</button></footer>
 <div id="conta" aria-live="assertive" hidden></div>
@@ -33,72 +36,81 @@ main{flex:1;overflow-y:auto;position:relative;padding:0 16px}
 // "*" no começo = olhar para a lente
 const R=[
 [
-"*Tem quatro jeitos de usar o teu dinheiro. Vou te mostrar com cinquenta reais.",
-"Primeiro: gastar tudo. A pessoa gastou os cinquenta na praia. Foi ótimo, mas acabou.",
-"Segundo: só guardar. Ela deixou a nota na gaveta. Um ano depois, as coisas ficaram mais caras, e os mesmos cinquenta compram menos. Isso é inflação.",
-"Terceiro: investir e esperar. O dinheiro rende, devagar. Funciona pra muita gente, só que costuma levar anos.",
-"*E tem a quarta via: comprar uma coisa que ajuda a se pagar.",
-"A pessoa comprou um isopor de cem reais. Deu cinquenta e ficou devendo cinquenta. Aí alugou o isopor pra um vendedor, e o aluguel foi pagando a dívida.",
-"No fim, ela tem um isopor de cem, e só tirou cinquenta do bolso.",
-"Com imóvel, a ideia é parecida: tu entra com uma parte, financia o resto, e o aluguel ajuda a pagar.",
-"O cuidado é esse: se ficar sem inquilino, a parcela vem do mesmo jeito. Por isso tem que ter uma reserva.",
+"#Gancho visual: comece em pé, sente na cadeira já falando, e mostre uma nota de cinquenta",
+"*Se cair cinquenta reais na sua mão agora, o que você faz com eles?",
+"*A sua resposta mostra em qual de quatro caminhos você tá.",
+"Primeiro: você gasta tudo. Foi ótimo, mas acabou.",
+"Segundo: você só guarda. Deixa a nota na gaveta. Um ano depois, as coisas ficaram mais caras, e os mesmos cinquenta compram menos. Isso é inflação.",
+"Terceiro: você investe e espera. O dinheiro rende, devagar. Funciona pra muita gente, só que costuma levar anos.",
+"*Mas e se esses cinquenta comprassem uma coisa que ajuda a se pagar? Essa é a quarta via.",
+"Imagina um isopor de cem reais. Você dá cinquenta e fica devendo cinquenta. Aí aluga o isopor pra um vendedor na praia, e o aluguel vai pagando a dívida.",
+"No fim, você tem um isopor de cem, e só tirou cinquenta do bolso.",
+"E com imóvel? A ideia é parecida. Você entra com uma parte, financia o resto, e o aluguel ajuda a pagar.",
+"E se ficar sem inquilino? A parcela vem do mesmo jeito. Por isso você precisa ter uma reserva.",
 "*Resumindo: a quarta via é usar crédito pra comprar o que ajuda a se pagar, com dinheiro guardado pro mês ruim.",
-"*E tu, tá em qual das quatro? Comenta aí."
+"*Agora me diz: você tá em qual dos quatro? Comenta aí."
 ],
 [
-"*Essa água custa dois reais no mercado. Na praia, vendem por cinco. E é a mesma água.",
-"O vendedor compra onde é barato e vende onde vale mais. O nome disso é arbitragem.",
-"*E dá pra fazer a mesma coisa com casa.",
+"#Gancho visual: garrafa de água entre dois dedos, em pinça, bem perto da lente",
+"*Eu tava na praia e paguei cinco reais nessa água. No mercado, ela custa dois.",
+"*Aí eu me perguntei: por que eu paguei feliz? E entendi uma coisa sobre dinheiro.",
+"O vendedor compra onde é barato e vende onde vale mais. A água é a mesma, só mudou o lugar. O nome disso é arbitragem.",
+"*E se eu te falar que dá pra fazer a mesma coisa, só que com casas?",
 "Em leilão, às vezes um imóvel sai abaixo do preço normal. A pessoa compra, arruma e vende.",
-"Só que a diferença não é toda lucro. O vendedor da praia também paga o gelo e o transporte. Na casa, tem imposto, tem obra, e às vezes tem alguém morando dentro, e demora pra sair.",
+"E a diferença é toda lucro? Não. O vendedor da praia também paga o gelo e o transporte. Na casa, tem imposto, tem obra, e às vezes tem alguém morando dentro, e demora pra sair.",
 "Um exemplo: comprou por duzentos mil e vendeu por trezentos. Gastou sessenta com imposto, obra e demora. O lucro foi de quarenta mil, e não de cem.",
 "*Resumindo: dá pra ganhar dinheiro assim, sim. Só faz a conta de tudo antes de comprar.",
 "*Quer que eu explique como funciona um leilão? Comenta leilão."
 ],
 [
-"*Dá pra usar o valor do teu imóvel sem vender ele. Vou te explicar com uma bicicleta.",
-"Um cara tem uma bicicleta paga e quer comprar um carrinho de tapioca pra trabalhar. Só que ele tá sem dinheiro.",
-"Ele pode vender a bicicleta. Pode pegar um empréstimo sem garantia, que costuma ser mais caro. Ou pode juntar aos poucos e esperar.",
-"*Mas tem uma quarta via: deixar a bicicleta como garantia.",
-"Ele pega o dinheiro emprestado e continua andando nela. Compra o carrinho, e a tapioca ajuda a pagar a parcela. Quando quita, fica com os dois: a bicicleta e o carrinho.",
-"Com imóvel quitado, funciona parecido. Ele entra como garantia, tu recebe o crédito, e continua morando nele ou alugando. Onde eu trabalho, isso se chama retropatrimônio.",
-"Agora, é dívida de verdade. Se não pagar, pode perder o imóvel. Por isso faz mais sentido pra comprar algo que gere renda, e não pra pagar viagem.",
-"*Resumindo: teu imóvel quitado pode virar crédito pra construir mais patrimônio. Mas só entra se tu consegue pagar a parcela mesmo quando a renda atrasar.",
-"*Tu sabia que dava pra fazer isso? Comenta aí."
+"#Gancho visual: balance uma chave na frente da lente e feche a mão",
+"*Eu achava que imóvel só virava dinheiro se você vendesse. Aí eu descobri que não.",
+"*Quer ver? Imagina que você tem uma bicicleta.",
+"Ela já tá paga. E você quer comprar um carrinho de tapioca pra trabalhar, só que tá sem dinheiro. O que você faz?",
+"Você pode vender a bicicleta. Pode pegar um empréstimo sem garantia, que costuma ser mais caro. Ou pode juntar aos poucos e esperar.",
+"*Mas e se tivesse uma quarta via? Você deixa a bicicleta como garantia.",
+"Pega o dinheiro emprestado e continua andando nela. Compra o carrinho, e a tapioca ajuda a pagar a parcela. Quando quita, você fica com os dois: a bicicleta e o carrinho.",
+"Com imóvel quitado, funciona parecido. Ele entra como garantia, você recebe o crédito, e continua morando nele ou alugando. Onde eu trabalho, isso se chama retropatrimônio.",
+"E o risco? É dívida de verdade. Se não pagar, você pode perder o imóvel. Por isso faz mais sentido pra comprar algo que gere renda, e não pra pagar viagem.",
+"*Resumindo: seu imóvel quitado pode virar crédito pra construir mais patrimônio. Mas só entra se você consegue pagar a parcela mesmo quando a renda atrasar.",
+"*Você sabia que dava pra fazer isso? Comenta aí."
 ],
 [
-"*Qual a diferença entre economia real e mercado financeiro? Vou te explicar com um pão.",
-"Economia real é o pão, o forno, o padeiro que acorda de madrugada. Imóvel, energia, agro: coisa que existe e que alguém usa.",
-"Agora imagina que o dono divide a padaria em cem papéis e vende. Quem compra um papel é dono de um pedacinho. Isso já é mercado financeiro.",
+"#Gancho visual: parta o pão no meio, bem perto da lente, antes de falar",
+"*Eu fui comprar pão e fiquei com uma pergunta na cabeça: quem ganha mais, quem faz o pão ou quem aposta no preço da padaria?",
+"Porque são duas economias. A economia real é o pão, o forno, o padeiro que acorda de madrugada. Imóvel, energia, agro: coisa que existe e que alguém usa.",
+"E o mercado financeiro? Imagina que o dono divide a padaria em cem papéis e vende. Quem compra um papel é dono de um pedacinho.",
 "A minha crítica é essa: o preço do papel pode subir e descer o dia inteiro sem sair um pão a mais do forno. E tem gente que só olha o preço, e esquece o que tem por trás.",
-"*Mas o mercado financeiro é necessário, sim.",
-"É com ele que muita empresa consegue dinheiro pra comprar o forno. E, se tu precisar do dinheiro rápido, vender um papel costuma ser mais fácil do que vender uma padaria.",
+"*Então o mercado financeiro é ruim? Não. Ele é necessário.",
+"É com ele que muita empresa consegue dinheiro pra comprar o forno. E, se você precisar do dinheiro rápido, vender um papel costuma ser mais fácil do que vender uma padaria.",
 "A economia real também tem o lado difícil: dá trabalho, quebra, e demora pra vender.",
-"Eu penso assim: o financeiro ajuda a guardar o dinheiro que tu pode precisar logo. E a economia real ajuda a construir patrimônio com o tempo.",
+"Eu penso assim: o financeiro ajuda a guardar o dinheiro que você pode precisar logo. E a economia real ajuda a construir patrimônio com o tempo.",
+"E quem ganha mais? Depende de quanto cada um entende do que comprou.",
 "*Resumindo: não precisa odiar o mercado financeiro. Só não fica olhando o preço do papel e esquece da padaria. Os dois têm lugar.",
-"*E tu, prefere o papel ou a padaria? Comenta aí."
+"*E você, prefere o papel ou a padaria? Comenta aí."
 ],
 [
-"*Um estudante de engenharia colocou cem reais na bolsa. Em três dias, virou uns quinhentos. Depois, zero.",
-"#Recorte dele contando isso",
-"O nome dele é Adrian. Ele foi mexer com ação porque queria explicar pra namorada como comprava.",
-"E perdeu mais de uma vez. Teve mês que ganhou cinco mil e quinhentos. No dia seguinte, perdeu cinco mil, quatrocentos e dez.",
-"*Sobraram noventa reais. Muita gente parava aí.",
-"Ele tentou o caminho mais seguro: estágio na Ambev. Até perceber que tinha passado uma semana inteira sem sorrir. E saiu.",
-"#Recorte dele falando dessa semana",
+"#Gancho visual: entre andando, sente na cadeira e chegue perto da lente",
+"*Esse cara já perdeu mais de trezentos mil reais. E hoje é com ele que eu aprendo sobre dinheiro.",
+"#Recorte dele falando das perdas",
+"*Como é que alguém perde isso tudo e continua?",
+"O nome dele é Adrian. Ele não é herdeiro. Cresceu vendo gente da família que ganhava bem, vinte, trinta mil por mês, e no dia vinte já não tinha mais nada. Aquilo marcou ele.",
+"Um dia, a namorada fez uma pergunta: como é que compra uma ação? Ele não sabia. E quis parecer inteligente.",
+"Achou um site que dizia a hora de comprar e a hora de vender. Colocou cem reais. No outro dia, tinha duzentos e cinquenta. No outro, quinhentos.",
+"*E no quarto dia? Zero.",
+"#Recorte dele contando dos cem reais",
+"Você parava aí? Ele não parou. Fez mais de setenta cursos e continuou perdendo. Hoje a namorada é esposa dele, e ele chama esse prejuízo de pedágio.",
+"No meio disso, foi pra Ambev, como estagiário. Até perceber que tinha passado uma semana inteira sem sorrir. E saiu.",
 "Virou estagiário num escritório de investimentos. A meta era de cento e cinquenta ligações por dia.",
-"Depois virou assessor, ganhando zero. Fotografava letreiro na rua pra achar empresa pra ligar.",
 "*Essa parte me pega. Porque hoje eu trabalho na empresa que ele fundou. E sabe o que eu faço lá? Eu ligo.",
-"De ligação em ligação, ele começou a atender gente muito rica. E foi ali que ele enxergou quatro caminhos pro dinheiro.",
+"De ligação em ligação, ele começou a atender gente muito rica. E quis saber: o que essas pessoas fizeram de diferente?",
 "#Recorte de uma apresentação dele",
-"Primeiro: gastar tudo. Segundo: só guardar, e ver a inflação comer. Terceiro: investir e esperar, que funciona pra muita gente, mas demora.",
+"Ele enxergou quatro caminhos. Gastar tudo. Só guardar, e ver a inflação comer. Investir e esperar, que funciona pra muita gente, mas demora.",
 "*E a quarta via: comprar coisas reais, tipo imóvel e energia, usando crédito pra andar mais rápido.",
-"Tem risco: se o imóvel não vende, a parcela chega do mesmo jeito. E ele conhece bem o peso de uma parcela.",
-"Ele entrou de sócio no escritório, numa sociedade de quinhentos mil reais, sem ter nem a entrada. Conta que setenta, oitenta por cento do que ganhava ia pra pagar isso.",
-"#Recorte dele contando da sociedade",
+"Tem risco? Tem. Se o imóvel não vende, a parcela chega do mesmo jeito. Por isso precisa de plano e de reserva.",
 "Em 2022, nasceu a empresa dele. O nome? Quartavia. Quarta via.",
 "No ranking da Exame, ela aparece com mais de quarenta milhões de reais de receita em 2025.",
-"*O que eu tiro dessa história: ele perdeu dinheiro, continuou, e foi aprender com quem já tinha patrimônio.",
+"*O que eu tiro dessa história: perder dinheiro não ensina sozinho. Ele só virou o jogo quando foi aprender com quem já tinha patrimônio.",
 "*Eu comecei agora, e comecei ligando. Se o meu número aparecer aí, atende."
 ]
 ];
