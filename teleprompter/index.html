@@ -126,7 +126,7 @@ function draw(){
   $('txt').style.setProperty('--fs',s.fs+'px');
   $('vid').value=s.v;save();
 }
-function stop(){on=false;clearInterval(timer);timer=0;$('conta').hidden=true;$('play').textContent='Continuar';lock?.release?.().catch(()=>{});lock=null}
+function stop(){const rodava=on;on=false;clearInterval(timer);timer=0;$('conta').hidden=true;$('play').textContent=rodava?'Continuar':'Começar';lock?.release?.().catch(()=>{});lock=null}
 function step(t){
   if(!on)return;
   const ps=$('txt').children,h=ps[ps.length-1].offsetTop+ps[ps.length-1].offsetHeight-ps[0].offsetTop;
@@ -137,12 +137,15 @@ function step(t){
 }
 function go(){
   if(on||timer){stop();return}
-  let n=3;$('conta').textContent=n;$('conta').hidden=false;$('play').textContent='Parar';
-  navigator.wakeLock?.request('screen').then(l=>{lock=l}).catch(()=>{});
-  timer=setInterval(()=>{if(--n){$('conta').textContent=n;return}
-    clearInterval(timer);timer=0;$('conta').hidden=true;on=true;pos=tela.scrollTop;
+  const roda=()=>{on=true;pos=tela.scrollTop;
     const ps=$('txt').children,f=ps[ps.length-1];if(pos>=f.offsetTop)pos=0;
-    last=performance.now();requestAnimationFrame(step)},1000);
+    last=performance.now();requestAnimationFrame(step)};
+  const continuar=$('play').textContent==='Continuar';$('play').textContent='Parar';
+  navigator.wakeLock?.request('screen').then(l=>{lock=l}).catch(()=>{});
+  if(continuar){roda();return} // contagem só ao começar do início
+  let n=3;$('conta').textContent=n;$('conta').hidden=false;
+  timer=setInterval(()=>{if(--n){$('conta').textContent=n;return}
+    clearInterval(timer);timer=0;$('conta').hidden=true;roda()},1000);
 }
 const inicio=()=>{stop();pos=0;tela.scrollTop=0;$('play').textContent='Começar'};
 const letra=d=>{s.fs=Math.max(24,Math.min(110,s.fs+d));draw();pos=tela.scrollTop};
